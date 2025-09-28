@@ -1,0 +1,35 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+import ChatbotWidget from "./components/ChatbotWidget";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+      <ChatbotWidget 
+        apiKey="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"
+        model="x-ai/grok-4-fast:free"
+        endpoint="https://openrouter.ai/api/v1/chat/completions"
+        title="Sun Crop Harmony AI"
+        showApiKeyInput={false}
+      />
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
